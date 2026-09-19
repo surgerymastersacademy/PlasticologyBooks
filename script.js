@@ -270,13 +270,14 @@ const nextBtn   = document.getElementById('next-page');
 const counter   = document.getElementById('page-counter');
 const zoomLabel = document.getElementById('zoom-label');
 
-let pdfDoc     = null;
-let pageNum    = 1;
-let scale      = 1;
-let rendering  = false;
+let pdfDoc      = null;
+let pageNum     = 1;
+let scale       = 1;
+let rendering   = false;
 let pendingPage = null;
 let currentBook = null;
 let currentTab  = 'samples';
+let currentPdfUrl = null;
 
 const TAB_KEYS = { intro: 'introUrl', samples: 'samplesUrl', index: 'indexUrl' };
 
@@ -289,6 +290,8 @@ function showError() {
   loading.style.display = 'none';
   canvas.style.display  = 'none';
   errBox.style.display  = 'flex';
+  const openBtn = document.getElementById('pdf-open-btn');
+  if (openBtn && currentPdfUrl) openBtn.href = currentPdfUrl;
 }
 
 function renderPage(num) {
@@ -315,6 +318,7 @@ function renderPage(num) {
 }
 
 function loadPDF(url) {
+  currentPdfUrl = url;
   pdfDoc  = null;
   pageNum = 1;
   counter.textContent = '— / —';

@@ -465,8 +465,15 @@
         <p class="text-xs font-bold uppercase tracking-widest">Loading…</p>
       </div>
       <div id="pdf-error" style="color:#f87171">
-        <p class="font-bold text-sm">Failed to load PDF</p>
-        <p class="text-xs mt-1" style="color:rgba(255,255,255,.3)">Check that the file exists on the R2 bucket and CORS is enabled.</p>
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.6"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p class="font-bold text-sm">Could not load PDF</p>
+        <p class="text-xs mt-1" style="color:rgba(255,255,255,.35)">Could not fetch the file. Open it directly instead.</p>
+        <a id="pdf-open-btn" href="#" target="_blank" rel="noreferrer"
+           style="margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;color:#fff;font-size:.75rem;font-weight:700;text-decoration:none;transition:background .15s"
+           onmouseover="this.style.background='rgba(255,255,255,.22)'" onmouseout="this.style.background='rgba(255,255,255,.12)'">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Open PDF in new tab
+        </a>
       </div>
       <canvas id="pdf-canvas" style="display:none"></canvas>
     </div>

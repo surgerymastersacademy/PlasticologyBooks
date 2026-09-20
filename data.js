@@ -202,16 +202,23 @@ const PLATFORM_URL = 'https://plasticology.surgerymastersacademy.com';
 
 function buildOrderMessage() {
   return (
-    'السلام عليكم Plasticology Book Store 👋\n\n' +
-    'عايز أطلب سلسلة Plasticology الكاملة\n' +
+    'السلام عليكم 👋\n\n' +
+    'أرغب في طلب سلسلة Plasticology الكاملة\n' +
     'الطبعة الثانية 2026 — 3 أجزاء\n\n' +
     '📚 الجزء الأول: Fundamentals · Burns · Skin · Breast\n' +
     '📚 الجزء الثاني: Trunk · Lower Limb · Genitourinary · Hand\n' +
     '📚 الجزء الثالث: Head & Neck · Aesthetic Surgery\n\n' +
-    '💰 السعر: 2,500 جنيه\n' +
-    '🏠 التوصيل لحد بابك من دار الكتاب الجامعي\n' +
-    '    (رسوم الشحن تُضاف حسب المنطقة)\n\n' +
-    'برجاء تأكيد التوافر وطرق التأكيد والدفع. شكراً!'
+    '💰 السعر: 2,500 جنيه + رسوم الشحن حسب المنطقة\n\n' +
+    '📦 بيانات التوصيل:\n' +
+    'الاسم:\n' +
+    'المحافظة / المدينة:\n' +
+    'رقم الموبايل:\n\n' +
+    '💳 طريقة الدفع المفضّلة:\n' +
+    '☐ Instapay\n' +
+    '☐ Vodafone Cash\n' +
+    '☐ تحويل بنكي\n\n' +
+    '🔗 https://plasticology.surgerymastersacademy.com/\n\n' +
+    'شكراً!'
   );
 }
 

@@ -1,28 +1,16 @@
 // data.js — Plasticology 2nd Edition 2026
-const REVIEWS_API_URL = 'https://script.google.com/macros/s/AKfycbwFOrAT-iglbDfcilsB3fNFiF0iLhV_HUAQB8KevdhXh8Y-JQv2izZBP7xlYhWNxOOmRA/exec';
-
+// Book facts follow the official Volume 1–3 index PDFs and the platform's booksData.js.
 const R2 = 'https://pub-fb0d46cb77cb4e22b5863540fe118da4.r2.dev/Plasticology%202nd%20ED%202026%20Samples';
-
 const SERIES_INTRO_URL = R2 + '/V1/2nd%20ED%20General%20Intro.pdf';
-
-const BOOK_SET = {
-  title: 'The Complete Plasticology Series',
-  subtitle: 'All 3 Volumes — 2026 Second Edition',
-  volumes: 3,
-  pages: '1,200+',
-  chapters: '56',
-  lectureHours: '192+',
-  mcqs: '11,000+',
-};
 
 const BOOKS = [
   {
-    id: 'book1',
+    id: 'book1', first: 1, show: 3,
     title: 'Volume 1',
     subtitle: 'Fundamentals · Burns · Skin · Breast',
-    color: '#7c3aed',
-    cover:      R2 + '/V1/V1%20Front.JPG',
-    backCover:  R2 + '/V1/V1%20Back.JPG',
+    color: '#8E1B2B',
+    cover:      'assets/v1-front.webp',
+    backCover:  'assets/v1-back.webp',
     introUrl:   R2 + '/V1/V1%20Intro.pdf',
     samplesUrl: R2 + '/V1/V1%20Samples.pdf',
     indexUrl:   R2 + '/V1/V1%20Index.pdf',
@@ -48,12 +36,12 @@ const BOOKS = [
     ],
   },
   {
-    id: 'book2',
+    id: 'book2', first: 19, show: 27,
     title: 'Volume 2',
     subtitle: 'Trunk · Lower Limb · Genitourinary · Hand & Upper Extremity',
-    color: '#0891b2',
-    cover:      R2 + '/V2/V2%20Front.JPG',
-    backCover:  R2 + '/V2/V2%20Back.JPG',
+    color: '#B08A1E',
+    cover:      'assets/v2-front.webp',
+    backCover:  'assets/v2-back.webp',
     introUrl:   R2 + '/V2/V2%20Intro.pdf',
     samplesUrl: R2 + '/V2/V2%20Samples.pdf',
     indexUrl:   R2 + '/V2/V2%20Index.pdf',
@@ -78,12 +66,12 @@ const BOOKS = [
     ],
   },
   {
-    id: 'book3',
+    id: 'book3', first: 36, show: 50,
     title: 'Volume 3',
     subtitle: 'Head & Neck · Aesthetic Surgery',
-    color: '#db2777',
-    cover:      R2 + '/V3/V3%20Front.JPG',
-    backCover:  R2 + '/V3/V3%20Back.JPG',
+    color: '#2B3C9E',
+    cover:      'assets/v3-front.webp',
+    backCover:  'assets/v3-back.webp',
     introUrl:   R2 + '/V3/V3%20Intro.pdf',
     samplesUrl: R2 + '/V3/V3%20Samples.pdf',
     indexUrl:   R2 + '/V3/V3%20Index.pdf',
@@ -113,93 +101,80 @@ const BOOKS = [
   },
 ];
 
-const PLATFORM_FEATURES = [
-  { icon: '🔍', title: 'Global Search Engine', en: 'Search any keyword across all MCQs and lectures instantly.', ar: 'ابحث عن أي كلمة داخل آلاف الأسئلة والمحاضرات في ثوانٍ.' },
-  { icon: '🧠', title: 'Anki Flashcards',      en: 'Spaced repetition system — wrong answers come back until you get them right.', ar: 'نظام المراجعة المتباعدة — الأسئلة التي أخطأت فيها تعود تلقائياً.' },
-  { icon: '🎯', title: 'Exam Simulator',        en: '100-question timed mock exams with full simulation of real conditions.', ar: 'محاكاة اختبارات حقيقية بمئة سؤال وضغط الوقت الفعلي.' },
-  { icon: '🏥', title: 'OSCE Clinical Bank',    en: 'Full library of clinical scenarios mirroring real practical exams.', ar: 'بنك حالات إكلينيكية كاملة تحاكي الامتحانات العملية الفعلية.' },
-  { icon: '🎙️', title: 'Plasticology Radio',   en: 'Audio recap library — revise while commuting, no screen needed.', ar: 'مكتبة صوتية للمراجعة السريعة — ذاكر أثناء التنقل بدون شاشة.' },
-  { icon: '🐛', title: 'Mistake Hunter',         en: 'Auto-collects every wrong answer into targeted retry sessions.', ar: 'يجمع كل أخطائك ويبني منها جلسة مراجعة مستهدفة.' },
-  { icon: '📊', title: 'Performance Analytics',  en: 'Charts, strength/weakness breakdown, and live Leaderboard ranking.', ar: 'رسوم بيانية للأداء وتحليل نقاط القوة والضعف مع الترتيب المباشر.' },
-  { icon: '⚔️', title: 'Battle Arena',           en: 'Live real-time quiz duels against colleagues — earn bonus XP.', ar: 'تحديات مباشرة مع الزملاء في الوقت الفعلي مع نقاط إضافية.' },
+const POPULAR = ['Rhinoplasty', 'Burn resuscitation', 'Flexor tendon', 'DIEP', 'Cleft lip', 'Melanoma', 'Facelift', 'Brachial plexus'];
+
+// Pages shown under the loupe: vol + page number inside that volume's Samples PDF
+const PAGES = [
+  { vol: 3, n: 4, en: 'Tracheostomy tubes, side by side', ar: 'أنواع أنابيب الـ Tracheostomy جنب بعض' },
+  { vol: 2, n: 3, en: 'Claw hand, with Arabic notes', ar: 'الـ Claw hand بحواشي عربي' },
+  { vol: 1, n: 5, en: 'Degrees of burn in one table', ar: 'درجات الحروق في جدول واحد' },
+  { vol: 1, n: 9, en: 'Breast implant planes', ar: 'مستويات وضع الـ Breast implant' },
+  { vol: 2, n: 5, en: 'Ossification centres', ar: 'مراكز التعظّم Ossification centres' },
+  { vol: 3, n: 8, en: 'Botulinum toxin dilution chart', ar: 'جدول تخفيف الـ Botulinum toxin' },
+  { vol: 1, n: 3, en: 'Tissue expanders', ar: 'أنواع الـ Tissue expanders' },
+  { vol: 3, n: 9, en: 'Hair transplantation, FUE and FUT', ar: 'زراعة الشعر FUE و FUT' },
 ];
 
-const CURRICULUM = [
-  { name: 'Fundamentals',                                hours: 22, vol: 1 },
-  { name: 'Burn & Skin Lesions',                         hours: 18, vol: 1 },
-  { name: 'Breast',                                      hours: 18, vol: 1 },
-  { name: 'Head & Neck Congenitals',                     hours: 28, vol: 3 },
-  { name: 'Head & Neck Trauma & Tumors',                 hours: 28, vol: 3 },
-  { name: 'Upper Limb Congenitals & Pathologies',        hours: 22, vol: 2 },
-  { name: 'Upper Limb Trauma & Reconstruction',          hours: 22, vol: 2 },
-  { name: 'Lower Limb Anatomy, Trauma & Reconstruction', hours: 17, vol: 2 },
-  { name: 'Chest, Trunk & Genitourinary',                hours: 17, vol: 2 },
-  { name: 'Aesthetics',                                  hours: 0,  vol: 3, comingSoon: true },
+// From the author's preface to the 2nd edition
+const NEW_TOPICS = ['Basic Surgical Skills', 'AI & Robotics', '3D Technology', 'Regenerative Medicine', 'Aesthetic Medicine & Injectables', 'Advanced Microsurgery', 'Advances in Facial Rejuvenation', 'Advances in Rhinoplasty', 'Patient Safety & ERAS', 'Pain Management', 'The Business of Plastic Surgery'];
+
+const FEATURES = [
+  { n: '12,700+', en: 'MCQs with explanations', ar: 'سؤال MCQ بالشرح' },
+  { n: '192+', en: 'hours of video lectures, in Arabic', ar: 'ساعة محاضرات بالعربي' },
+  { n: 'OSCE', en: 'clinical case bank', ar: 'بنك حالات إكلينيكية' },
+  { n: '100', en: 'question timed mock exams', ar: 'سؤال في الامتحان التجريبي بالوقت' },
+  { n: 'Radio', en: 'audio revision on the move', ar: 'مراجعة صوتية وإنت في الطريق' },
+  { n: 'Flashcards', en: 'bring back what you got wrong', ar: 'بترجّعلك الأسئلة اللي غلطت فيها' },
 ];
 
-const SERIAL_CODE_INFO = {
-  location: 'Inside the back cover of Volume 1',
-  gift: 'Exclusive platform features & access',
-  moreGifts: true,
-};
+const VIDEOS = [
+  { id: 'T1fNVowQjps', en: 'What should I study?', ar: 'أذاكر إيه؟' },
+  { id: 'k74JEGIbDiI', en: 'Which book should I use?', ar: 'أذاكر من أي كتاب؟' },
+  { id: 'XvL51WUZg2M', en: 'How do I plan my study?', ar: 'أنظّم مذاكرتي إزاي؟' },
+];
 
-const FAQ_DATA = [
-  {
-    q: '🎁 Where is the serial code and what does it unlock?',
-    ar_q: 'أين الكود السري وماذا يفتح؟',
-    a: "The unique serial code is printed on a sticker inside the back cover of Volume 1. Enter it on the login page or in your Profile after signing up — it unlocks a free gift and bonus platform access. Some codes carry surprise rewards beyond the standard gift!",
-    ar_a: 'الكود السري مطبوع على ملصق داخل الغلاف الخلفي للجزء الأول. أدخله في صفحة تسجيل الدخول أو في بروفايلك بعد إنشاء الحساب — يفتح لك هدية مجانية وامتيازات إضافية على المنصة.',
-    highlight: true,
-  },
-  {
-    q: 'I have a serial code but no account — how do I use it?',
-    ar_q: 'عندي كود لكن ما عندي حساب — كيف أستخدمه؟',
-    a: 'On the login page, tap "Have a book serial code?" to expand the field, enter your code, then tap "Save Code". Create your account (or log in if you already have one) — the code is applied automatically.',
-    ar_a: 'في صفحة تسجيل الدخول، اضغط على "عندك كود كتاب؟" وأدخل الكود، ثم اضغط "حفظ الكود". أنشئ حسابك (أو سجل دخولك إن كان لديك حساب) — يتطبق الكود تلقائياً.',
-  },
-  {
-    q: 'Can I use the serial code if I already have an existing account?',
-    ar_q: 'هل يمكن استخدام الكود وأنا عندي حساب قديم؟',
-    a: 'Yes. Go to your Profile page after logging in → "Secret Access" section → enter the code. It works on existing accounts.',
-    ar_a: 'نعم. بعد تسجيل الدخول اذهب لصفحة البروفايل → خانة "Secret Access" → أدخل الكود.',
-  },
-  {
-    q: 'What is the difference between Residents bundles and Exam bundles?',
-    ar_q: 'ما الفرق بين باقات المقيم وباقات الامتحانات؟',
-    a: "Residents bundles focus on one rotation at a time. Exam bundles (Ultimate plans) are comprehensive packages for intensive revision before Master's, PhD, or Fellowship exams.",
-    ar_a: 'باقات المقيم مخصصة للتركيز على موضوع محدد أثناء الـ Rotation. أما باقات الامتحانات فهي شاملة للمراجعة السريعة قبل الامتحانات.',
-  },
-  {
-    q: 'Is the QBank included free in Full packages?',
-    ar_q: 'هل بنك الأسئلة مجاني في الباقات الكاملة؟',
-    a: 'Yes. Every Ultimate plan automatically includes the complete 11,000+ MCQ bank at no extra cost.',
-    ar_a: 'نعم. عند اشتراكك في أي من باقات الشرح الكثيف، سيتم تفعيل بنك الأسئلة الكامل مجاناً.',
-  },
-  {
-    q: 'Does the platform work on mobile and tablet?',
-    ar_q: 'هل المنصة تعمل على الموبايل والتابلت؟',
-    a: 'Fully responsive. Works on desktop, tablet, and mobile. You can also install it as a PWA from the browser for offline access.',
-    ar_a: 'متجاوبة بالكامل وتعمل على جميع الأجهزة. يمكنك أيضاً تثبيتها كتطبيق من المتصفح للوصول دون إنترنت.',
-  },
-  {
-    q: 'What payment methods are accepted?',
-    ar_q: 'ما هي طرق الدفع المتاحة؟',
-    a: 'Instapay, Vodafone Cash, Western Union, Binance, Wise, and bank transfer (EGP or USD IBAN). Contact us on Telegram.',
-    ar_a: 'إنستاباي، فودافون كاش، ويسترن يونيون، بينانس، وايز، وتحويل بنكي. تواصل معنا على تيليجرام.',
-  },
+const REVIEWS = [
+  { name: 'د. أ. م.', from: 'زمالة مصرية', quote: 'الكتاب ده مش مجرد مرجع، ده كورس كامل شارح نفسه. كل حاجة مترتبة والتنظيم خرافي.' },
+  { name: 'د. س. ع.', from: 'ماجستير جراحة تجميل · ليبيا', quote: 'الكتاب هذا هلبا ممتاز. أحلى شي الحواشي العربية اللي تسهل الفهم.' },
+  { name: 'د. ر. خ.', from: 'بورد أردني', quote: 'عنجد إشي بيرفع الراس. الكتاب مرتب بطريقة بتخليك تحفظ المعلومة من أول مرة.' },
+  { name: 'د. ي. ق.', from: 'ماجستير جراحة تجميل · العراق', quote: 'هذا مو بس كتاب، هذا موسوعة. التنظيم مالته يخليك تعرف توصل للمعلومة بثواني.' },
+  { name: 'د. ح. أ.', from: 'طبيب مقيم · مصر', quote: 'أجمل حاجة هي التكامل بين الكتاب والمنصة. الروح المصرية في الشرح بتخلي أصعب معلومة توصل بسهولة.' },
+  { name: 'د. م. ا', from: 'بورد عماني', quote: 'أعجبني جدًا ربط الكتاب بالمنصة التفاعلية. أقرأ الفصل ثم أتوجه مباشرة لحل الأسئلة المتعلقة به.' },
+];
+
+const FAQ = [
+  { q: 'Can I buy one volume only?', a: 'The 3 volumes are sold together as one set.',
+    qa: 'ينفع أشتري جزء واحد بس؟', aa: 'الأجزاء التلاتة بتتباع مع بعض كسلسلة كاملة.' },
+  { q: 'Is the book in Arabic or English?', a: 'The scientific text is in English, with Arabic notes that explain the important concepts.',
+    qa: 'الكتاب عربي ولا إنجليزي؟', aa: 'المادة العلمية بالإنجليزي، ومعاها حواشي بالعربي بتشرح المفاهيم المهمة.' },
+  { q: 'Where is the code, and what does it unlock?', a: 'It is on a sticker inside the back cover of Volume 1. It unlocks a gift and extra features on the platform, and some codes carry a surprise.',
+    qa: 'الكود فين، وبيفتح إيه؟', aa: 'على ملصق جوّه الغلاف الخلفي للجزء الأول. بيفتح لك هدية ومزايا إضافية على المنصة، وبعض الأكواد فيها مفاجأة.' },
+  { q: 'How do I use the code if I have no account?', a: 'On the platform login page, open "Have a book serial code?", type your code and save it. Then create your account and the code is applied automatically.',
+    qa: 'أستخدم الكود إزاي لو معنديش حساب؟', aa: 'في صفحة دخول المنصة افتح "Have a book serial code?"، اكتب الكود واحفظه. بعدها اعمل حسابك والكود هيتفعّل لوحده.' },
+  { q: 'I already have an account. Can I still use it?', a: 'Yes. Log in, open your Profile, and enter the code under "Secret Access".',
+    qa: 'عندي حساب قديم، ينفع أستخدم الكود؟', aa: 'أيوه. ادخل على البروفايل، وفي خانة "Secret Access" اكتب الكود.' },
+  { q: 'Does the platform work on mobile?', a: 'Yes, on phone, tablet and computer, and there is an Android app.',
+    qa: 'المنصة بتشتغل على الموبايل؟', aa: 'أيوه، على الموبايل والتابلت والكمبيوتر، وليها تطبيق أندرويد.' },
+  { q: 'How can I pay from outside Egypt?', a: 'Western Union, Wise, Binance or bank transfer. Message us on Telegram and we will confirm the details and shipping.',
+    qa: 'أدفع إزاي من برّه مصر؟', aa: 'ويسترن يونيون، وايز، بينانس، أو تحويل بنكي. كلمنا على تليجرام ونأكد معاك التفاصيل والشحن.' },
 ];
 
 const COMMUNITY = [
-  { label: 'Academy Facebook Group', url: 'https://www.facebook.com/groups/912100319624846',             icon: '👥' },
-  { label: 'Study Camp Group',       url: 'https://www.facebook.com/groups/3334492170114962/',            icon: '📚' },
-  { label: 'Official Telegram',      url: 'https://t.me/EgyPSA',                                          icon: '📢' },
-  { label: 'Telegram Discussion',    url: 'https://t.me/joinchat/WHEthd8_TLosaDKR',                       icon: '💬' },
-  { label: 'YouTube Channel',        url: 'https://www.youtube.com/channel/UC-JTAKMZZ9qcC5eqc9PvDeA',    icon: '▶️' },
+  ['Facebook group', 'https://www.facebook.com/groups/912100319624846'],
+  ['Study Camp group', 'https://www.facebook.com/groups/3334492170114962/'],
+  ['Telegram channel', 'https://t.me/EgyPSA'],
+  ['Telegram discussion', 'https://t.me/joinchat/WHEthd8_TLosaDKR'],
+  ['YouTube', 'https://www.youtube.com/channel/UC-JTAKMZZ9qcC5eqc9PvDeA'],
+];
+const PLATFORMS = [
+  ['Surgery Masters Academy', 'https://surgerymastersacademy.com/'],
+  ['Plasticology platform', 'https://plasticology.surgerymastersacademy.com/'],
+  ['Plasticology Radio', 'https://plasticologyradio.surgerymastersacademy.com/'],
+  ["Surgeon's Tool Box", 'https://plasticologytoolbox.surgerymastersacademy.com/'],
+  ['Master The MRCS', 'https://masterthemrcs.surgerymastersacademy.com/'],
 ];
 
 const WHATSAPP_NUMBER = '201008688791';
-const PLATFORM_URL = 'https://plasticology.surgerymastersacademy.com';
-
 function buildOrderMessage() {
   return (
     'السلام عليكم 👋\n\n' +
@@ -217,41 +192,7 @@ function buildOrderMessage() {
     '☐ Instapay\n' +
     '☐ Vodafone Cash\n' +
     '☐ تحويل بنكي\n\n' +
-    '🔗 https://plasticology.surgerymastersacademy.com/\n\n' +
+    '🔗 https://plasticologybooks.surgerymastersacademy.com/\n\n' +
     'شكراً!'
   );
 }
-
-// Fallback testimonials (shown if API is unavailable)
-const TESTIMONIALS_FALLBACK = [
-  { initials: 'د. أ. م.', country: 'eg', title: 'زمالة مصرية', quote: 'بصراحة يا جماعة، إبداع مصري يفوق العالمية! الكتاب ده مش مجرد مرجع، ده كورس كامل شارح نفسه. كل حاجة مترتبة والتنظيم خرافي.' },
-  { initials: 'د. س. ع.', country: 'ly', title: 'ماجستير جراحة تجميل', quote: 'الكتاب هذا هلبا ممتاز، شامل المنهج كله ومفيشي حاجة ناقصة. أحلى شي الحواشي العربية اللي تسهل الفهم.' },
-  { initials: 'د. ع. ج.', country: 'iq', title: 'بورد عراقي', quote: 'عاشت إيدكم على هالكتاب! أول مرة أشوف مرجع بجراحة التجميل بهالدقة والشمولية. هذا الكتاب هو الأول من نوعه بالعراق والوطن العربي.' },
-  { initials: 'د. ر. خ.', country: 'jo', title: 'بورد أردني', quote: 'عنجد إشي بيرفع الراس. الكتاب مرتب بطريقة بتخليك تحفظ المعلومة من أول مرة.' },
-  { initials: 'د. ف. ح.', country: 'eg', title: 'طبيب مقيم', quote: 'الكتاب تحفة فنية وعلمية. بنصح بيه أي حد في رحلته في جراحة التجميل.' },
-  { initials: 'د. ي. ق.', country: 'iq', title: 'ماجستير جراحة تجميل', quote: 'هذا مو بس كتاب، هذا موسوعة. التنظيم مالته يخليك تعرف توصل للمعلومة بثواني. شغل مصريين يبيض الوجه.' },
-  { initials: 'د. ح. أ.', country: 'eg', title: 'طبيب مقيم', quote: 'أجمل حاجة هي التكامل بين الكتاب والمنصة. الروح المصرية في الشرح بتخلي أصعب معلومة توصل بسهولة.' },
-  { initials: 'د. ف. ا', country: 'sa', title: 'بورد سعودي', quote: 'من السعودية أحيي الدكتور بيشوي. الجداول في الكتاب قصة ثانية، تلخص فصول كاملة بطريقة بصرية مذهلة.' },
-  { initials: 'د. ن. عباس', country: 'jo', title: 'طبيب مقيم', quote: 'الكتاب والمنصة بيكملوا بعض بشكل مثالي. بدرس المحاضرة على المنصة وبتابع من الكتاب، المعلومة بتثبت 100%.' },
-  { initials: 'د. م. الساعدي', country: 'iq', title: 'ماجستير جراحة تجميل', quote: 'الروح المصرية بالشرح تخبل! دكتور بيشوي كأنه صديق يشرحلك، مو دكتور يلقي محاضرة.' },
-  { initials: 'د. إ. المنصوري', country: 'ly', title: 'بورد ليبي', quote: 'الكتاب مع المنصة منظومة متكاملة. ما سبتوش حاجة للصدفة. شغل نظيف هلبا. تحية من طرابلس.' },
-  { initials: 'د. ك. س.', country: 'eg', title: 'زمالة مصرية', quote: 'كنت بستخدم المنصة من فترة، ولما جبت الكتاب حسيت إن الصورة كملت. دكتور بيشوي عمل معادلة صعبة ومحدش عملها قبله.' },
-  { initials: 'د. هـ. العبدالله', country: 'kw', title: 'بورد كويتي', quote: 'الجداول المنظمة والحواشي العربية بالكتاب سهلت عليّ المراجعة بشكل كبير. إبداع مصري أصيل.' },
-  { initials: 'د. ز. طارق', country: 'iq', title: 'طبيب مقيم', quote: 'شرح دكتور بيشوي بيه روح مصرية حلوة، يوصل الفكرة ببساطة وبدون تعقيد. الكتاب والمنصة واحد يكمل الثاني.' },
-  { initials: 'د. م. ا', country: 'om', title: 'بورد عماني', quote: 'أعجبني جدًا ربط الكتاب بالمنصة التفاعلية. أقرأ الفصل ثم أتوجه مباشرة لحل الأسئلة المتعلقة به.' },
-  { initials: 'د. ر. فؤاد', country: 'eg', title: 'ماجستير جراحة تجميل', quote: 'الجداول في الكتاب عبقرية، بتلخص صفحات طويلة في مكان واحد. ولما تحتاج تفاصيل أكتر بتلاقيها في شرح دكتور بيشوي على المنصة.' },
-  { initials: 'د. ع. صالح', country: 'ye', title: 'بورد عربي', quote: 'الروح المصرية في الشرح خفيفة على القلب وتساعد على الفهم. الكتاب مع المنصة ثنائي لا يقهر لأي امتحان.' },
-  { initials: 'د. ل. المغربي', country: 'ly', title: 'طبيب مقيم', quote: 'أكثر ما يميز Plasticology هو التكامل. الكتاب للدراسة العميقة والمنصة للتطبيق والمراجعة.' },
-  { initials: 'د. و. الأحمد', country: 'jo', title: 'ماجستير جراحة تجميل', quote: 'الكتاب والمنصة مع بعض أفضل طريقة للمذاكرة. إبداع دكتور بيشوي واضح في كل تفصيلة.' },
-  { initials: 'د. ب. ناصر', country: 'bh', title: 'بورد عربي', quote: 'الجداول المنظمة في الكتاب تختصر الكثير من الوقت. دكتور بيشوي قدم لنا عملاً متكاملاً بروح مصرية أصيلة.' },
-  { initials: 'د. ش. السيد', country: 'eg', title: 'زمالة مصرية', quote: 'المنصة والكتاب وجهان لعملة واحدة. شرح دكتور بيشوي الرائع والجداول المنظمة جعلوا المذاكرة أسهل وأمتع.' },
-  { initials: 'د. ق. العاني', country: 'iq', title: 'بورد عراقي', quote: 'تناغم الكتاب مع المنصة فكرة عظيمة. طريقة دكتور بيشوي في الشرح مميزة وبها روح مصرية لطيفة.' },
-  { initials: 'د. أ. سالم', country: 'ly', title: 'ماجستير جراحة تجميل', quote: 'المنصة تكمل الكتاب بشكل مثالي. أفضل تجربة تعليمية في جراحة التجميل.' },
-  { initials: 'د. ط. منصور', country: 'eg', title: 'طبيب مقيم', quote: 'الروح المصرية في الشرح مع الجداول المنظمة والأسئلة على المنصة... ثلاثية نجاح مضمونة.' },
-  { initials: 'د. ج. ا', country: 'ae', title: 'بورد عربي', quote: 'الكتاب والمنصة يقدمان تجربة تعليمية متكاملة. إبداع الدكتور بيشوي واضح في كل صفحة وكل فيديو.' },
-  { initials: 'د. ف. ا', country: 'sa', title: 'زمالة سعودية', quote: 'أفضل ما في هذه المنظومة هو التكامل. شرح دكتور بيشوي بروح مصرية خفيفة جعل المادة محبوبة.' },
-  { initials: 'د. ن. العراقي', country: 'iq', title: 'طبيب مقيم', quote: 'إبداع مصري خالص. دكتور بيشوي قدم محتوى عالمي بروح عربية. الكتاب بجداوله والمنصة بأسئلتها الذكية هما كل ما يحتاجه أي متدرب.' },
-  { initials: 'د. ر. عبدالله', country: 'sa', title: 'بورد سعودي', quote: 'عمل متقن ومدروس. الكتاب بجداوله المنظمة والمنصة التفاعلية يقدمان أفضل ما يمكن الحصول عليه.' },
-  { initials: 'د. هـ. خليل', country: 'eg', title: 'طبيب مقيم', quote: 'الجمع بين الكتاب والمنصة هو سر التفوق. تجربة فريدة لا يمكن الاستغناء عنها.' },
-  { initials: 'د. و. ا', country: 'eg', title: 'زمالة مصرية', quote: 'أخيرًا محتوى عربي ينافس بقوة. شرح دكتور بيشوي والجداول المنظمة هما العمود الفقري لهذه المنظومة الرائعة.' },
-];

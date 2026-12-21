@@ -119,12 +119,12 @@ const PAGES = [
 const NEW_TOPICS = ['Basic Surgical Skills', 'AI & Robotics', '3D Technology', 'Regenerative Medicine', 'Aesthetic Medicine & Injectables', 'Advanced Microsurgery', 'Advances in Facial Rejuvenation', 'Advances in Rhinoplasty', 'Patient Safety & ERAS', 'Pain Management', 'The Business of Plastic Surgery'];
 
 const FEATURES = [
-  { n: '12,700+', en: 'MCQs with explanations', ar: 'سؤال MCQ بالشرح' },
-  { n: '192+', en: 'hours of video lectures, in Arabic', ar: 'ساعة محاضرات بالعربي' },
+  { n: '12,700+', en: 'MCQs with explanations', ar: 'سؤال MCQ مع الشرح' },
+  { n: '192+', en: 'hours of video lectures, in Arabic', ar: 'ساعة محاضرات مصوّرة بالعربية' },
   { n: 'OSCE', en: 'clinical case bank', ar: 'بنك حالات إكلينيكية' },
-  { n: '100', en: 'question timed mock exams', ar: 'سؤال في الامتحان التجريبي بالوقت' },
-  { n: 'Radio', en: 'audio revision on the move', ar: 'مراجعة صوتية وإنت في الطريق' },
-  { n: 'Flashcards', en: 'bring back what you got wrong', ar: 'بترجّعلك الأسئلة اللي غلطت فيها' },
+  { n: '100', en: 'question timed mock exams', ar: 'سؤالًا في امتحان تجريبي موقوت' },
+  { n: 'Radio', en: 'audio revision on the move', ar: 'مراجعة صوتية أينما كنت' },
+  { n: 'Flashcards', en: 'bring back what you got wrong', ar: 'تعيد إليك ما أخطأت فيه' },
 ];
 
 const VIDEOS = [

@@ -228,3 +228,15 @@ details p{padding:0 4px 14px;color:#3A4256;max-width:62ch}
   .look{grid-template-columns:620px 1fr;gap:44px}.lens{width:240px;height:240px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* covers: fan in on load, then float gently (from the old site) */
+@keyframes fanin{from{transform:translateY(40px) scale(.92);opacity:0}}
+@keyframes float{50%{translate:0 var(--f,-12px)}}
+.fan a{animation:fanin .9s cubic-bezier(.2,.8,.2,1) backwards}
+.fan a:nth-child(1){animation-delay:.15s}.fan a:nth-child(2){animation-delay:.3s}
+.fan img{animation:float 4.5s ease-in-out 1s infinite}
+.fan a:nth-child(1) img{--f:-10px;animation-duration:5s;animation-delay:1.3s}
+.fan a:nth-child(2) img{--f:-9px;animation-duration:5.5s;animation-delay:1.6s}
+.fan a:nth-child(3) img{--f:-16px}
+.fan a:hover{z-index:5}
+@media (prefers-reduced-motion:reduce){.fan a,.fan img{animation:none}}

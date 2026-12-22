@@ -251,3 +251,4 @@ details p{padding:0 4px 14px;color:#3A4256;max-width:62ch}
 .tl-more{display:inline-block;margin-top:10px;background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--c);text-decoration:underline;cursor:pointer}
 .ch .tl-more,.tl-more{display:block;white-space:nowrap;width:max-content;min-height:0;padding:0;border:0;background:none;text-align:start}.ch .tl-more{margin:0 0 14px;margin-inline-start:42px}
 @media (min-width:700px){.ch .tl-more{display:none}}
+.special{grid-column:1/-1;margin-top:6px;padding-top:14px;border-top:1px solid #2A3550;color:#E4E9F4;line-height:1.6}

@@ -121,7 +121,7 @@ const NEW_TOPICS = ['Basic Surgical Skills', 'AI & Robotics', '3D Technology', '
 const FEATURES = [
   { n: '12,700+', en: 'MCQs with explanations', ar: 'سؤال MCQ مع الشرح' },
   { n: '192+', en: 'hours of video lectures, in Arabic', ar: 'ساعة محاضرات مصوّرة بالعربية' },
-  { n: 'OSCE', en: 'clinical case bank', ar: 'بنك حالات إكلينيكية' },
+  { n: '8,000+', en: 'OSCE stations', ar: 'محطة OSCE' },
   { n: '100', en: 'question timed mock exams', ar: 'سؤالًا في امتحان تجريبي موقوت' },
   { n: 'Radio', en: 'audio revision on the move', ar: 'مراجعة صوتية أينما كنت' },
   { n: 'Flashcards', en: 'bring back what you got wrong', ar: 'تعيد إليك ما أخطأت فيه' },

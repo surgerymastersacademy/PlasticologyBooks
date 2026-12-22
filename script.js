@@ -254,7 +254,7 @@ async function openViewer(v, tab, n) {
   $('v-prev').disabled = $('v-next').disabled = true;
   $('v-tabs').innerHTML = Object.entries(TABS).map(([k, x]) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${L(x[1], x[2])}</button>`).join('');
   if (!$('viewer').open) { $('viewer').showModal(); document.body.style.overflow = 'hidden'; }
-  const progress = p => { if (me === job) $('v-msg').textContent = L('Loading pages', 'بنحمّل الصفحات') + (p ? ` ${p}%` : '…'); };
+  const progress = p => { if (me === job) $('v-msg').textContent = L('Loading pages', 'جارٍ تحميل الصفحات') + (p ? ` ${p}%` : '…'); };
   progress();
   try {
     const lib = await loadLib(), task = lib.getDocument(url);
@@ -265,7 +265,7 @@ async function openViewer(v, tab, n) {
     await draw();
   } catch (err) {
     console.error(err);
-    if ($('viewer').open && !$('v-pages').children.length) $('v-msg').textContent = L('These pages did not load. Use the PDF link above to open the file directly.', 'الصفحات ماحمّلتش. افتح الملف مباشرة من لينك PDF فوق.');
+    if ($('viewer').open && !$('v-pages').children.length) $('v-msg').textContent = L('These pages did not load. Use the PDF link above to open the file directly.', 'تعذّر تحميل الصفحات. افتح الملف مباشرة من رابط PDF بالأعلى.');
   }
 }
 async function draw() {

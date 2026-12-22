@@ -16,7 +16,7 @@ const isPhone = () => innerWidth < 700;
 // ── Order links ──────────────────────────────────────────────────────────────
 const orderUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(buildOrderMessage());
 document.querySelectorAll('.js-order').forEach(a => { a.href = orderUrl; });
-$('intro-pdf').href = SERIES_INTRO_URL;
+$('intro-pdf').addEventListener('click', () => openViewer(1, 'intro', 1, SERIES_INTRO_URL));
 
 // ── Index explorer ───────────────────────────────────────────────────────────
 let vol = 1;
@@ -244,11 +244,10 @@ function loadLib() {
 // Two facing pages on wide landscape screens, one page on phones and portrait tablets
 const span = () => (!zoomed && innerWidth >= 1000 && innerWidth > innerHeight ? 2 : 1);
 
-async function openViewer(v, tab, n) {
-  const me = ++job, url = BOOKS[v - 1][TABS[tab][0]];
+async function openViewer(v, tab, n, src) {
+  const me = ++job, url = src || BOOKS[v - 1][TABS[tab][0]];
   curVol = v; pg = n; zoomed = false; doc = null;
   $('v-title').textContent = L('Volume ', 'الجزء ') + v;
-  $('v-ext').href = url;
   $('v-pages').innerHTML = '';
   $('v-count').textContent = '';
   $('v-prev').disabled = $('v-next').disabled = true;
@@ -265,7 +264,7 @@ async function openViewer(v, tab, n) {
     await draw();
   } catch (err) {
     console.error(err);
-    if ($('viewer').open && !$('v-pages').children.length) $('v-msg').textContent = L('These pages did not load. Use the PDF link above to open the file directly.', 'تعذّر تحميل الصفحات. افتح الملف مباشرة من رابط PDF بالأعلى.');
+    if ($('viewer').open && !$('v-pages').children.length) $('v-msg').textContent = L('These pages did not load. Please try again in a moment.', 'تعذّر تحميل الصفحات. حاول مرة أخرى بعد قليل.');
   }
 }
 async function draw() {
@@ -281,6 +280,7 @@ async function draw() {
     c.width = vp.width; c.height = vp.height;
     c.style.width = vp.width / dpr + 'px'; c.style.height = vp.height / dpr + 'px';
     await p.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    stamp(c);
     if (me !== job) return;
     out.push(c);
   }
@@ -361,3 +361,20 @@ function applyLang() {
 }
 $('lang').addEventListener('click', () => { lang = L('ar', 'en'); store.set('pb-lang', lang); applyLang(); });
 applyLang();
+
+// Protection: pages are for reading here, not for saving. A logo is drawn into every rendered page,
+// and right-click, drag and printing are blocked on book pages. The study material lives on our platforms.
+const MARK = new Image(); MARK.src = 'assets/logo.webp';
+function stamp(c) {
+  if (!MARK.complete || !MARK.naturalWidth) return;
+  const x = c.getContext('2d'), w = c.width * 0.42, h = w * MARK.naturalHeight / MARK.naturalWidth;
+  x.save(); x.globalAlpha = 0.1; x.drawImage(MARK, (c.width - w) / 2, (c.height - h) / 2, w, h);
+  x.globalAlpha = 0.5; x.font = `700 ${Math.round(c.width / 46)}px sans-serif`; x.fillStyle = '#1B2A4A'; x.textAlign = 'center';
+  x.fillText('plasticologybooks.surgerymastersacademy.com', c.width / 2, c.height - c.width / 40); x.restore();
+}
+const guarded = e => e.target.closest('#viewer, #page, #thumbs, .look');
+document.addEventListener('contextmenu', e => { if (guarded(e)) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (guarded(e)) e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && /^[sp]$/i.test(e.key) && $('viewer').open) e.preventDefault();
+});

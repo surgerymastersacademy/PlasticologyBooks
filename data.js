@@ -122,7 +122,7 @@ const FEATURES = [
   { n: '12,700+', en: 'MCQs with explanations', ar: 'سؤال MCQ مع الشرح' },
   { n: '8,000+', en: 'OSCE stations', ar: 'محطة OSCE' },
   { n: '840', en: 'essay questions', ar: 'سؤالًا مقاليًا' },
-  { n: '250+', en: 'hours of video: 16 modules, 700 lectures and mini-lectures, and a special Skill Lab', ar: 'ساعة فيديو: 16 موديولًا، و700 محاضرة ومحاضرة مصغّرة، ومعمل مهارات خاص' },
+  { n: '250+', en: 'hours of video, updated and upgraded regularly: 16 modules, 700 lectures and mini-lectures, and a special Skill Lab', ar: 'ساعة فيديو تُحدَّث وتُطوَّر باستمرار: 16 موديولًا، و700 محاضرة ومحاضرة مصغّرة، ومعمل مهارات خاص' },
   { n: '200+', en: 'hours of Plasticology FM audio lectures, explained differently from the video course', ar: 'ساعة محاضرات صوتية على Plasticology FM، بطريقة شرح مختلفة عن الكورس المرئي' },
   { n: '100', en: 'question timed mock exams', ar: 'سؤالًا في امتحان تجريبي موقوت' },
 ];

@@ -21,7 +21,9 @@ $('intro-pdf').href = SERIES_INTRO_URL;
 // ── Index explorer ───────────────────────────────────────────────────────────
 let vol = 1;
 let openCh = isPhone() ? null : BOOKS[0].show; // tablet and computer open on a rich chapter
-const topicList = ch => '<ul class="tl">' + BOOK_INDEX[ch].map(([t, p]) => `<li><span>${esc(t)}</span><em>${p}</em></li>`).join('') + '</ul>';
+const topicList = ch => '<ul class="tl">' + BOOK_INDEX[ch].map(([t, p]) => `<li><span>${esc(t)}</span><em>${p}</em></li>`).join('') + '</ul>'
+  + `<button class="tl-more" type="button" data-samples="${volOf(ch)}">${L('See real pages from Volume ', 'شاهد صفحات حقيقية من الجزء ')}${volOf(ch)}</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-samples]'); if (b) openViewer(+b.dataset.samples, 'samples', 1); });
 
 function renderExplorer() {
   $('vols').innerHTML = BOOKS.map((b, i) => `
@@ -96,6 +98,35 @@ function search(q) {
   }
   return out.sort((a, b) => b[0] - a[0] || a[1].p - b[1].p).map(x => x[1]);
 }
+// typo tolerance: when nothing matches, swap each unknown word for the closest index word
+let VOCAB;
+function lev(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      best = Math.min(best, cur[j]);
+    }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function correct(q) {
+  VOCAB ??= [...new Set(ENTRIES.flatMap(e => wordsOf(e.k)).filter(w => w.length > 3))];
+  let changed = false;
+  const fixed = wordsOf(norm(q)).map(w => {
+    if (w.length < 4 || VOCAB.some(v => v.startsWith(w))) return w;
+    const max = w.length >= 8 ? 2 : 1;
+    let best = null, bd = max + 1;
+    for (const v of VOCAB) { const d = lev(w, v, max); if (d < bd) { bd = d; best = v; } }
+    if (best) { changed = true; return best; }
+    return w;
+  });
+  return changed ? fixed.join(' ') : null;
+}
 function highlight(t, q) {
   const ws = wordsOf(q).filter(w => w.length > 1);
   if (!ws.length) return esc(t);
@@ -106,14 +137,18 @@ function runSearch() {
   box.hidden = !on;
   $('explorer').hidden = on;
   if (!on) { $('q-status').textContent = ''; return; }
-  const r = search(q);
-  $('q-status').textContent = r.length
+  let r = search(q), hl = q;
+  const fix = r.length ? null : correct(q);
+  if (fix) { r = search(fix); hl = fix; }
+  $('q-status').textContent = fix && r.length
+    ? L(`Showing results for “${fix}”: ${r.length}`, `عرض نتائج «${fix}»: ${r.length}`)
+    : r.length
     ? L(`${r.length} ${r.length === 1 ? 'entry' : 'entries'} in the index`, `عدد النتائج في الفهرس: ${r.length}`)
-    : L('Not in the index under this name. Try another term or a shorter word.', 'مش موجود في الفهرس بالاسم ده. جرّب اسم تاني أو كلمة أقصر بالإنجليزي.');
+    : L('Not in the index under this name. Try another term or a shorter word.', 'لم نجد هذا الاسم في الفهرس. جرّب مصطلحًا آخر أو كلمة أقصر بالإنجليزية.');
   box.innerHTML = r.slice(0, 60).map(e => {
     const v = volOf(e.ch);
     return `<button class="res" type="button" data-go="${e.ch}" style="${color(v)}"><i></i>
-      <span><b>${highlight(e.t, q)}</b><small>Volume ${v}, chapter ${e.ch}${e.chapter ? '' : ': ' + esc(chTitle(e.ch))}</small></span>
+      <span><b>${highlight(e.t, hl)}</b><small>Volume ${v}, chapter ${e.ch}${e.chapter ? '' : ': ' + esc(chTitle(e.ch))}</small></span>
       <em>p. ${e.p}</em></button>`;
   }).join('');
   box.scrollTop = 0;

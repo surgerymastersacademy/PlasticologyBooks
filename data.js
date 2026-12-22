@@ -143,20 +143,20 @@ const REVIEWS = [
 ];
 
 const FAQ = [
-  { q: 'Can I buy one volume only?', a: 'The 3 volumes are sold together as one set.',
-    qa: 'ينفع أشتري جزء واحد بس؟', aa: 'الأجزاء التلاتة بتتباع مع بعض كسلسلة كاملة.' },
-  { q: 'Is the book in Arabic or English?', a: 'The scientific text is in English, with Arabic notes that explain the important concepts.',
-    qa: 'الكتاب عربي ولا إنجليزي؟', aa: 'المادة العلمية بالإنجليزي، ومعاها حواشي بالعربي بتشرح المفاهيم المهمة.' },
-  { q: 'Where is the code, and what does it unlock?', a: 'It is on a sticker inside the back cover of Volume 1. It unlocks a gift and extra features on the platform, and some codes carry a surprise.',
-    qa: 'الكود فين، وبيفتح إيه؟', aa: 'على ملصق جوّه الغلاف الخلفي للجزء الأول. بيفتح لك هدية ومزايا إضافية على المنصة، وبعض الأكواد فيها مفاجأة.' },
+  { q: 'Can I buy one volume only?', a: 'No. The 3 volumes are sold together as one set.',
+    qa: 'هل يمكن شراء جزء واحد فقط؟', aa: 'لا، تُباع الأجزاء الثلاثة معًا كسلسلة كاملة.' },
+  { q: 'Is the book in Arabic or English?', a: 'The scientific text is in English, with Arabic notes that explain the key concepts.',
+    qa: 'هل الكتاب بالعربية أم بالإنجليزية؟', aa: 'المادة العلمية بالإنجليزية، وتدعمها حواشٍ عربية تشرح المفاهيم الأساسية.' },
+  { q: 'Where is the code, and what does it unlock?', a: 'It is on a sticker inside the back cover of Volume 1. It gives you 30 days on the Plasticology platform, extended special access to Plasticos TV and Plasticology FM, 10% off every platform bundle, the Plasticologist badge and special gifts. Each code works once, for one account.',
+    qa: 'أين الكود، وماذا يتيح؟', aa: 'على ملصق داخل الغلاف الخلفي للجزء الأول. يمنحك 30 يومًا على منصة Plasticology، ووصولًا خاصًا ممتدًا إلى Plasticos TV وPlasticology FM، وخصم 10% على كل باقات المنصة، وشارة Plasticologist، وهدايا خاصة. يُستخدم الكود مرة واحدة لحساب واحد.' },
   { q: 'How do I use the code if I have no account?', a: 'On the platform login page, open "Have a book serial code?", type your code and save it. Then create your account and the code is applied automatically.',
-    qa: 'أستخدم الكود إزاي لو معنديش حساب؟', aa: 'في صفحة دخول المنصة افتح "Have a book serial code?"، اكتب الكود واحفظه. بعدها اعمل حسابك والكود هيتفعّل لوحده.' },
+    qa: 'كيف أستخدم الكود إن لم يكن لدي حساب؟', aa: 'في صفحة الدخول على المنصة افتح "Have a book serial code?"، واكتب الكود واحفظه. ثم أنشئ حسابك، وسيُفعَّل الكود تلقائيًا.' },
   { q: 'I already have an account. Can I still use it?', a: 'Yes. Log in, open your Profile, and enter the code under "Secret Access".',
-    qa: 'عندي حساب قديم، ينفع أستخدم الكود؟', aa: 'أيوه. ادخل على البروفايل، وفي خانة "Secret Access" اكتب الكود.' },
+    qa: 'لدي حساب بالفعل، فهل يمكنني استخدام الكود؟', aa: 'نعم. سجّل الدخول، وافتح ملفك الشخصي، وأدخل الكود في خانة "Secret Access".' },
   { q: 'Does the platform work on mobile?', a: 'Yes, on phone, tablet and computer, and there is an Android app.',
-    qa: 'المنصة بتشتغل على الموبايل؟', aa: 'أيوه، على الموبايل والتابلت والكمبيوتر، وليها تطبيق أندرويد.' },
+    qa: 'هل تعمل المنصة على الموبايل؟', aa: 'نعم، على الموبايل والتابلت والكمبيوتر، ولها تطبيق على أندرويد.' },
   { q: 'How can I pay from outside Egypt?', a: 'Western Union, Wise, Binance or bank transfer. Message us on Telegram and we will confirm the details and shipping.',
-    qa: 'أدفع إزاي من برّه مصر؟', aa: 'ويسترن يونيون، وايز، بينانس، أو تحويل بنكي. كلمنا على تليجرام ونأكد معاك التفاصيل والشحن.' },
+    qa: 'كيف أدفع من خارج مصر؟', aa: 'عبر ويسترن يونيون أو وايز أو بينانس أو تحويل بنكي. راسلنا على تليجرام لنؤكد معك التفاصيل والشحن.' },
 ];
 
 const COMMUNITY = [

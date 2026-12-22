@@ -203,7 +203,7 @@ details p{padding:0 4px 14px;color:#3A4256;max-width:62ch}
   .chapters,.topics{max-height:560px;overflow:auto;scrollbar-width:thin}
   .topics{display:block;background:var(--cream);border-radius:12px;padding:16px 18px}
   .topics h3{color:var(--c);margin-bottom:6px;font-family:var(--latin)}.topics .tl{padding:0}
-  .ch .tl{display:none}.ch>button{padding-inline:10px 8px}
+  .ch .tl,.ch .tl-more{display:none}.ch>button{padding-inline:10px 8px}
   .ch>button[aria-expanded=true]{background:var(--cream);box-shadow:inset 3px 0 var(--c)}
   .look{grid-template-columns:1.2fr .8fr;gap:26px}.lens{width:200px;height:200px}
   .thumbs{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}.thumbs button{height:92px;width:100%}
@@ -240,3 +240,14 @@ details p{padding:0 4px 14px;color:#3A4256;max-width:62ch}
 .fan a:nth-child(3) img{--f:-16px}
 .fan a:hover{z-index:5}
 @media (prefers-reduced-motion:reduce){.fan a,.fan img{animation:none}}
+
+/* order: what you get */
+.gets{margin-top:16px;padding:16px 18px;border:1px solid #2A3550;border-radius:12px;background:#0E1730}
+.gets h3{font-size:1rem;color:var(--gold);margin-bottom:8px}
+.gets li{position:relative;padding-inline-start:22px;line-height:1.5;margin-block:5px;color:#E4E9F4}
+.gets li::before{content:"";position:absolute;inset-inline-start:2px;top:.5em;width:10px;height:6px;border:solid var(--gold);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.gets li.sub{margin-inline-start:22px;font-size:.94rem;color:#CBD3E6}
+.gets li.sub::before{width:6px;height:6px;border:0;border-radius:50%;background:#8C96AE;transform:none;top:.6em}
+.tl-more{display:inline-block;margin-top:10px;background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--c);text-decoration:underline;cursor:pointer}
+.ch .tl-more,.tl-more{display:block;white-space:nowrap;width:max-content;min-height:0;padding:0;border:0;background:none;text-align:start}.ch .tl-more{margin:0 0 14px;margin-inline-start:42px}
+@media (min-width:700px){.ch .tl-more{display:none}}

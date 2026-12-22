@@ -16,7 +16,7 @@ const isPhone = () => innerWidth < 700;
 // ── Order links ──────────────────────────────────────────────────────────────
 const orderUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(buildOrderMessage());
 document.querySelectorAll('.js-order').forEach(a => { a.href = orderUrl; });
-$('intro-pdf').addEventListener('click', () => openViewer(1, 'intro', 1, SERIES_INTRO_URL));
+$('intro-pdf').addEventListener('click', () => openViewer(0, 'intro', 1));
 
 // ── Index explorer ───────────────────────────────────────────────────────────
 let vol = 1;
@@ -227,77 +227,63 @@ $('page-open').addEventListener('click', openCurrent);
 $('thumbs').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) showPage(+b.dataset.i); });
 $('pdfs').addEventListener('click', e => { const b = e.target.closest('[data-pdf]'); if (b) openViewer(+b.dataset.vol, b.dataset.pdf, 1); });
 
-// ── Full-screen viewer (pdf.js loads only when opened) ───────────────────────
-const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
-const TABS = { samples: ['samplesUrl', 'Samples', 'عينات'], index: ['indexUrl', 'Index', 'الفهرس'], intro: ['introUrl', 'Intro', 'المقدمة'] };
-let libPromise = null, doc = null, pg = 1, zoomed = false, curVol = 1, job = 0;
-function loadLib() {
-  libPromise ||= new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = PDFJS + 'pdf.min.js';
-    s.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; resolve(pdfjsLib); };
-    s.onerror = () => { libPromise = null; reject(new Error('pdf.js did not load')); };
-    document.head.append(s);
-  });
-  return libPromise;
-}
+// ── Full-screen viewer: watermarked page images, no PDFs ─────────────────────
+const TABS = { samples: ['Samples', 'عينات'], index: ['Index', 'الفهرس'], intro: ['Intro', 'المقدمة'] };
+let pg = 1, zoomed = false, curVol = 1, curTab = 'samples', total = 0;
+const folder = () => (curVol ? 'v' + curVol : 'series') + '/' + curTab;
+const pageUrl = i => `assets/pages/${folder()}/${String(i).padStart(2, '0')}.webp`;
+const ratio = () => (curTab === 'samples' ? 842 / 595 : 792 / 612);
 // Two facing pages on wide landscape screens, one page on phones and portrait tablets
 const span = () => (!zoomed && innerWidth >= 1000 && innerWidth > innerHeight ? 2 : 1);
 
-async function openViewer(v, tab, n, src) {
-  const me = ++job, url = src || BOOKS[v - 1][TABS[tab][0]];
-  curVol = v; pg = n; zoomed = false; doc = null;
-  $('v-title').textContent = L('Volume ', 'الجزء ') + v;
-  $('v-pages').innerHTML = '';
-  $('v-count').textContent = '';
-  $('v-prev').disabled = $('v-next').disabled = true;
-  $('v-tabs').innerHTML = Object.entries(TABS).map(([k, x]) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${L(x[1], x[2])}</button>`).join('');
+function openViewer(v, tab, n) {
+  curVol = v; curTab = tab; pg = n; zoomed = false;
+  total = SAMPLE_PAGES[v ? 'v' + v : 'series'][tab];
+  $('v-title').textContent = v ? L('Volume ', 'الجزء ') + v : L('2nd edition preface', 'مقدمة الطبعة الثانية');
+  $('v-tabs').innerHTML = v ? Object.entries(TABS).map(([k, x]) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${L(x[0], x[1])}</button>`).join('') : '';
   if (!$('viewer').open) { $('viewer').showModal(); document.body.style.overflow = 'hidden'; }
-  const progress = p => { if (me === job) $('v-msg').textContent = L('Loading pages', 'جارٍ تحميل الصفحات') + (p ? ` ${p}%` : '…'); };
-  progress();
-  try {
-    const lib = await loadLib(), task = lib.getDocument(url);
-    task.onProgress = x => { if (x.total && !doc) progress(Math.min(100, Math.round(x.loaded / x.total * 100))); };
-    const d = await task.promise;
-    if (me !== job) return;
-    doc = d;
-    await draw();
-  } catch (err) {
-    console.error(err);
-    if ($('viewer').open && !$('v-pages').children.length) $('v-msg').textContent = L('These pages did not load. Please try again in a moment.', 'تعذّر تحميل الصفحات. حاول مرة أخرى بعد قليل.');
-  }
+  draw();
 }
-async function draw() {
-  if (!doc) return;
-  const me = ++job, d = doc, box = $('v-body'), s = span(), out = [];
-  pg = Math.max(1, Math.min(pg, d.numPages));
-  for (let i = pg; i < pg + s && i <= d.numPages; i++) {
-    const p = await d.getPage(i), base = p.getViewport({ scale: 1 });
-    const w = (box.clientWidth - 20) / s - 6, h = box.clientHeight - 20;
-    let scale = innerWidth < innerHeight ? w / base.width : Math.min(w / base.width, h / base.height);
-    if (zoomed) scale = Math.max(scale * 1.9, innerWidth < innerHeight ? 0 : w * 0.8 / base.width);
-    const dpr = Math.min(devicePixelRatio || 1, 2), vp = p.getViewport({ scale: scale * dpr }), c = document.createElement('canvas');
-    c.width = vp.width; c.height = vp.height;
-    c.style.width = vp.width / dpr + 'px'; c.style.height = vp.height / dpr + 'px';
-    await p.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-    stamp(c);
-    if (me !== job) return;
-    out.push(c);
+function draw() {
+  const box = $('v-body'), s = span(), out = [];
+  const slots = total + 1; // the last slot is the order card
+  pg = Math.max(1, Math.min(pg, slots));
+  const w0 = (box.clientWidth - 20) / s - 6, h0 = box.clientHeight - 20;
+  let w = innerWidth < innerHeight ? w0 : Math.min(w0, h0 / ratio());
+  if (zoomed) w = Math.max(w * 1.9, innerWidth < innerHeight ? 0 : w0 * 0.8);
+  for (let i = pg; i < pg + s && i <= total; i++) {
+    const im = new Image();
+    im.src = pageUrl(i); im.alt = ''; im.draggable = false; im.decoding = 'async';
+    im.style.width = w + 'px'; im.style.height = w * ratio() + 'px';
+    out.push(im);
   }
-  $('v-msg').textContent = '';
+  // after the last page: a short nudge to order, or to see another volume
+  if (pg + s - 1 >= slots) {
+    const end = document.createElement('div');
+    end.className = 'v-end';
+    end.style.width = Math.min(w, 440) + 'px';
+    const others = curVol ? BOOKS.map((b, i) => i + 1).filter(n => n !== curVol) : [1, 2, 3];
+    end.innerHTML = `<img src="assets/logo.webp" alt="" width="64" height="64"><h3>${L('Want the full chapters?', 'أعجبتك الصفحات؟ هذه عينة فقط')}</h3>
+      <p>${L('1,200+ pages in 3 volumes, with a code inside for 30 days on the Plasticology platform.', 'أكثر من 1,200 صفحة في 3 أجزاء، ومعها كود لمدة 30 يومًا على منصة Plasticology.')}</p>
+      <a class="btn wa" href="${orderUrl}" target="_blank" rel="noopener">${L('Order your copy on WhatsApp', 'اطلب نسختك عبر واتساب')}</a>
+      <div class="v-more">${others.map(n => `<button type="button" data-goto="${n}">${L('Samples · Volume ', 'عينات الجزء ')}${n}</button>`).join('')}</div>`;
+    out.push(end);
+  }
+  const last = Math.min(pg + s - 1, total);
   $('v-pages').replaceChildren(...out);
   box.scrollTop = 0; box.scrollLeft = 0;
-  const last = pg + out.length - 1;
-  $('v-count').textContent = (last > pg ? `${pg}–${last}` : pg) + ' / ' + d.numPages;
+  $('v-count').textContent = pg > total ? '✓' : (last > pg ? `${pg}–${last}` : pg) + ' / ' + total;
   $('v-prev').disabled = pg <= 1;
-  $('v-next').disabled = last >= d.numPages;
+  $('v-next').disabled = pg + s - 1 >= slots;
   $('v-zoom').textContent = zoomed ? '－' : '＋';
   $('v-zoom').setAttribute('aria-pressed', zoomed);
+  for (let i = last + 1; i <= Math.min(total, last + s); i++) new Image().src = pageUrl(i); // preload the next spread
 }
+$('v-pages').addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (b) openViewer(+b.dataset.goto, 'samples', 1); });
 function turn(dir) {
-  if (!doc) return;
+  if (!total) return;
   const n = pg + dir * span();
-  if (n > doc.numPages || (dir < 0 && pg === 1)) return;
+  if (n > total + 1 || (dir < 0 && pg === 1)) return;
   pg = Math.max(1, n);
   draw();
 }
@@ -305,7 +291,7 @@ $('v-prev').onclick = () => turn(-1);
 $('v-next').onclick = () => turn(1);
 $('v-zoom').onclick = () => { zoomed = !zoomed; draw(); };
 $('v-close').onclick = () => $('viewer').close();
-$('viewer').addEventListener('close', () => { document.body.style.overflow = ''; job++; doc = null; });
+$('viewer').addEventListener('close', () => { document.body.style.overflow = ''; total = 0; });
 $('v-tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) openViewer(curVol, b.dataset.tab, 1); });
 $('viewer').addEventListener('keydown', e => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
 let swipe = null;
@@ -324,6 +310,8 @@ addEventListener('resize', () => {
     lastW = innerWidth;
   }, 200);
 });
+
+$('revs-more').addEventListener('click', () => { $('revs').classList.add('all'); $('revs-more').hidden = true; });
 
 // ── Videos: YouTube loads only after a tap ───────────────────────────────────
 $('vids').addEventListener('click', e => {
@@ -347,11 +335,14 @@ function applyLang() {
   $('lang').textContent = L('عربي', 'English');
   $('lang').lang = L('ar', 'en');
   $('thumbs').innerHTML = PAGES.map((p, i) => `<button type="button" data-i="${i}" aria-label="${esc(L(p.en, p.ar))}"><img src="${pageSrc(p)}" alt="" loading="lazy"></button>`).join('');
-  $('pdfs').innerHTML = BOOKS.map((b, i) => `<div><b>${L('Volume', 'الجزء')} ${i + 1}</b>${Object.entries(TABS).map(([k, x]) => `<button type="button" data-vol="${i + 1}" data-pdf="${k}">${L(x[1], x[2])}</button>`).join('')}</div>`).join('');
+  $('pdfs').innerHTML = BOOKS.map((b, i) => `<div><b>${L('Volume', 'الجزء')} ${i + 1}</b>${Object.entries(TABS).map(([k, x]) => `<button type="button" data-vol="${i + 1}" data-pdf="${k}">${L(x[0], x[1])}</button>`).join('')}</div>`).join('');
   $('newlist').innerHTML = NEW_TOPICS.map(t => `<li>${esc(t)}</li>`).join('');
   $('feats').innerHTML = FEATURES.map(f => `<li><b>${f.n}</b><span>${L(f.en, f.ar)}</span></li>`).join('');
   $('vids').innerHTML = VIDEOS.map((v, i) => `<div class="vid"><button class="fr" type="button" data-i="${i}" aria-label="${esc(L(v.en, v.ar))}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"></button><h3>${L(v.en, v.ar)}</h3></div>`).join('');
-  $('revs').innerHTML = REVIEWS.map(r => `<article class="rev" lang="ar" dir="rtl"><p>${esc(r.quote)}</p><footer><b>${esc(r.name)}</b> ${esc(r.from)}</footer></article>`).join('');
+  const nations = new Set(REVIEWS.map(r => r.c)).size;
+  $('revs-sum').textContent = L(`${REVIEWS.length} genuine reviews from readers in ${nations} Arab countries`, `${REVIEWS.length} تجربة حقيقية من قرّاء في ${nations} دول عربية`);
+  $('revs').innerHTML = REVIEWS.map((r, i) => `<article class="rev${i >= 6 ? ' extra' : ''}" lang="ar" dir="rtl"><p>${esc(r.quote)}</p><footer><span class="av" aria-hidden="true">${esc(r.name.replace(/^د\.\s*/, '').split(/[\s.]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join(''))}</span><span><b>${esc(r.name)}</b><small>${esc(r.from)} · ${COUNTRY[r.c][0]}</small></span></footer></article>`).join('');
+  $('revs-more').textContent = L(`Read all ${REVIEWS.length} reviews`, `اقرأ كل التجارب (${REVIEWS.length})`);
   $('faqs').innerHTML = FAQ.map(f => `<details><summary>${esc(L(f.q, f.qa))}</summary><p>${esc(L(f.a, f.aa))}</p></details>`).join('');
   $('community').innerHTML = linkList(COMMUNITY);
   $('platforms').innerHTML = linkList(PLATFORMS);
@@ -362,16 +353,8 @@ function applyLang() {
 $('lang').addEventListener('click', () => { lang = L('ar', 'en'); store.set('pb-lang', lang); applyLang(); });
 applyLang();
 
-// Protection: pages are for reading here, not for saving. A logo is drawn into every rendered page,
+// Protection: pages are for reading here, not for saving. The logo is baked into every page image,
 // and right-click, drag and printing are blocked on book pages. The study material lives on our platforms.
-const MARK = new Image(); MARK.src = 'assets/logo.webp';
-function stamp(c) {
-  if (!MARK.complete || !MARK.naturalWidth) return;
-  const x = c.getContext('2d'), w = c.width * 0.42, h = w * MARK.naturalHeight / MARK.naturalWidth;
-  x.save(); x.globalAlpha = 0.1; x.drawImage(MARK, (c.width - w) / 2, (c.height - h) / 2, w, h);
-  x.globalAlpha = 0.5; x.font = `700 ${Math.round(c.width / 46)}px sans-serif`; x.fillStyle = '#1B2A4A'; x.textAlign = 'center';
-  x.fillText('plasticologybooks.surgerymastersacademy.com', c.width / 2, c.height - c.width / 40); x.restore();
-}
 const guarded = e => e.target.closest('#viewer, #page, #thumbs, .look');
 document.addEventListener('contextmenu', e => { if (guarded(e)) e.preventDefault(); });
 document.addEventListener('dragstart', e => { if (guarded(e)) e.preventDefault(); });
